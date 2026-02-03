@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS: Crash Simulator — Учебная демка</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="hero">
+      <div class="hero__badge">Учебная симуляция • Не азартные игры</div>
+      <h1>CS: <span>Crash</span> Simulator</h1>
+      <p class="hero__subtitle">
+        Гэмблинг без гэмблинга: ироничный тренажёр принятия решений. Никаких
+        реальных ставок, никаких реальных предметов — только демка и UI-магия.
+      </p>
+      <div class="hero__actions">
+        <div class="status">Steam API: симуляция без реальных предметов</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel--crash">
+        <div class="panel__header">
+          <h2>Crash-режим (авто-раунды)</h2>
+          <div class="panel__hint">Раунды идут автоматически. Можно просто наблюдать.</div>
+        </div>
+        <div class="crash">
+          <div class="crash__meter">
+            <div class="crash__pulse" id="crashPulse"></div>
+            <div class="crash__value" id="crashValue">1.00x</div>
+          </div>
+          <div class="crash__stats">
+            <div class="crash__stat">
+              <span>Следующий старт</span>
+              <strong id="nextRound">через 4.0с</strong>
+            </div>
+            <div class="crash__stat">
+              <span>Краш-цель раунда</span>
+              <strong id="crashTarget">???</strong>
+            </div>
+            <div class="crash__stat">
+              <span>Ставок в раунде</span>
+              <strong id="betCount">0</strong>
+            </div>
+          </div>
+          <div class="crash__controls">
+            <button class="btn btn--danger" id="cashOut">Забрать на X</button>
+            <button class="btn btn--ghost" id="reset">Сброс</button>
+          </div>
+          <div class="crash__log" id="crashLog"></div>
+        </div>
+      </section>
+
+      <section class="panel panel--bet">
+        <div class="panel__header">
+          <h2>Ставка игрока</h2>
+          <div class="panel__hint">Скин исчезает при проигрыше. Победа даёт более дорогой.</div>
+        </div>
+        <div class="bet">
+          <div class="bet__selected" id="selectedSkin">Выберите скин</div>
+          <label class="field">
+            <span>Желаемый множитель</span>
+            <input type="number" id="targetMultiplier" min="1.1" step="0.1" value="2.0" />
+          </label>
+          <div class="bet__actions">
+            <button class="btn btn--primary" id="placeBet">Поставить скин</button>
+          </div>
+          <div class="bet__result" id="betResult">Раунд начнётся автоматически. Ставка готова.</div>
+          <div class="bet__summary" id="betSummary"></div>
+        </div>
+      </section>
+
+      <section class="panel panel--inventory">
+        <div class="panel__header">
+          <h2>Инвентарь (база скинов)</h2>
+          <div class="panel__hint">Наведись на скин, чтобы увидеть цену.</div>
+        </div>
+        <div class="inventory" id="inventory"></div>
+      </section>
+
+      <section class="panel panel--bots">
+        <div class="panel__header">
+          <h2>Боты-ставочники</h2>
+          <div class="panel__hint">Наведи на аватарку — увидишь баланс и историю.</div>
+        </div>
+        <div class="bots" id="bots"></div>
+      </section>
+
+      <section class="panel panel--chat">
+        <div class="panel__header">
+          <h2>Чат с ботами</h2>
+          <div class="panel__hint">Фейковые сообщения, чтобы было живее.</div>
+        </div>
+        <div class="chat" id="chat"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        ⚠️ Это учебный симулятор. Никаких реальных ставок, предметов Steam или
+        API-вызовов. Все результаты случайны и используются только для демонстрации.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
